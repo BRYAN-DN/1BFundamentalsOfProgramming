@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roast &amp; Ember | Simple Coffeehouse Landing Page</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* 1. Color Palette Variables (Easy to customize in one place!) */
+        :root {
+            --cream: #FAF7F2;
+            --cream-dark: #F0E9DF;
+            --espresso: #2C1E16;
+            --espresso-light: #5A4336;
+            --caramel: #C67C4E;
+            --caramel-hover: #AD673C;
+        }
+
+        /* 2. Base Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--espresso);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif-title {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* 3. Full-Screen Slide Container with CSS Scroll-Snap */
+        .slides-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Snaps vertically to each slide */
+            scroll-behavior: smooth;
+        }
+
+        /* Each of the 6 Slides */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            scroll-snap-align: start; /* Aligns top of slide with top of screen */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5rem 1.5rem 2.5rem; /* Top padding leaves room for sticky navbar */
+        }
+
+        /* Alternating Warm Background Colors */
+        .bg-cream {
+            background-color: var(--cream);
+            color: var(--espresso);
+        }
+
+        .bg-cream-alt {
+            background-color: var(--cream-dark);
+            color: var(--espresso);
+        }
+
+        .bg-espresso {
+            background-color: var(--espresso);
+            color: var(--cream);
+        }
+
+        /* Reusable Caramel Button Style */
+        .btn-caramel {
+            background-color: var(--caramel);
+            color: #FFFFFF;
+            padding: 0.85rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-caramel:hover {
+            background-color: var(--caramel-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Active Dot Indicator on the Right Side */
+        .dot.active {
+            background-color: var(--caramel);
+            transform: scale(1.4);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== STICKY NAVIGATION BAR ==================== -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-sm border-b border-[#E5DDD0]">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <!-- Brand Name -->
+        <a href="#slide-1" class="font-serif-title text-2xl font-bold text-[#2C1E16]">
+            G-SPOT Café
+        </a>
+
+        <!-- Desktop Links to the 6 Slides -->
+        <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-[#5A4336]">
+            <li><a href="#slide-1" class="hover:text-[#C67C4E] transition-colors">Welcome</a></li>
+            <li><a href="#slide-2" class="hover:text-[#C67C4E] transition-colors">Story</a></li>
+            <li><a href="#slide-3" class="hover:text-[#C67C4E] transition-colors">Menu</a></li>
+            <li><a href="#slide-4" class="hover:text-[#C67C4E] transition-colors">Perks</a></li>
+            <li><a href="#slide-5" class="hover:text-[#C67C4E] transition-colors">Visit</a></li>
+            <li><a href="#slide-6" class="hover:text-[#C67C4E] transition-colors">Contact</a></li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-[#2C1E16] hover:bg-[#F0E9DF]" aria-label="Toggle Menu">
+            ☰
+        </button>
+    </nav>
+
+    <!-- Simple Mobile Dropdown Menu -->
+    <div id="mobile-nav" class="hidden md:hidden bg-[#FAF7F2] border-b border-[#E5DDD0] px-6 py-4 space-y-3 text-sm font-medium">
+        <a href="#slide-1" class="block hover:text-[#C67C4E]">1. Welcome</a>
+        <a href="#slide-2" class="block hover:text-[#C67C4E]">2. About Us</a>
+        <a href="#slide-3" class="block hover:text-[#C67C4E]">3. Menu Highlights</a>
+        <a href="#slide-4" class="block hover:text-[#C67C4E]">4. Why Visit Us</a>
+        <a href="#slide-5" class="block hover:text-[#C67C4E]">5. Location &amp; Hours</a>
+        <a href="#slide-6" class="block hover:text-[#C67C4E]">6. Contact</a>
+    </div>
+</header>
+
+<!-- ==================== SIDE DOT NAVIGATION (6 SLIDES) ==================== -->
+<aside class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col gap-3" aria-label="Slide Navigation">
+    <a href="#slide-1" class="dot active w-2.5 h-2.5 rounded-full bg-[#C67C4E]/40 transition-all" title="Slide 1: Welcome"></a>
+    <a href="#slide-2" class="dot w-2.5 h-2.5 rounded-full bg-[#C67C4E]/40 transition-all" title="Slide 2: About"></a>
+    <a href="#slide-3" class="dot w-2.5 h-2.5 rounded-full bg-[#C67C4E]/40 transition-all" title="Slide 3: Menu"></a>
+    <a href="#slide-4" class="dot w-2.5 h-2.5 rounded-full bg-[#C67C4E]/40 transition-all" title="Slide 4: Perks"></a>
+    <a href="#slide-5" class="dot w-2.5 h-2.5 rounded-full bg-[#C67C4E]/40 transition-all" title="Slide 5: Location"></a>
+    <a href="#slide-6" class="dot w-2.5 h-2.5 rounded-full bg-[#C67C4E]/40 transition-all" title="Slide 6: Contact"></a>
+</aside>
+
+<!-- ==================== MAIN SCROLL-SNAP CONTAINER (6 SLIDES MAX) ==================== -->
+<main id="slides-container" class="slides-container">
+
+    <!-- SLIDE 1: HERO / WELCOME -->
+    <section id="slide-1" class="slide bg-espresso text-center">
+        <div class="max-w-3xl mx-auto space-y-6">
+                <span class="inline-block px-4 py-1.5 rounded-full text-xs uppercase tracking-widest font-semibold bg-[#C67C4E]/20 text-[#C67C4E]">
+                    Small-Batch Neighborhood Café
+                </span>
+            <h1 class="text-4xl sm:text-6xl font-bold leading-tight text-[#FAF7F2]">
+                Freshly Roasted Coffee for Pleasuring Mornings.
+            </h1>
+            <p class="text-base sm:text-lg text-[#FAF7F2]/80 max-w-xl mx-auto leading-relaxed">
+                Welcome to G-SPOT Café. Every sip feels like pleasure
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-4">
+                <a href="#slide-3" class="btn-caramel">Explore Our Menu</a>
+                <a href="#slide-5" class="px-7 py-3.5 rounded-full border border-[#FAF7F2]/30 text-[#FAF7F2] font-semibold hover:bg-[#FAF7F2]/10 transition-colors">
+                    Find Our Café
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: ABOUT / STORY (2-COLUMN LAYOUT) -->
+    <section id="slide-2" class="slide bg-cream">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <!-- Left Column: Image -->
+            <div class="rounded-3xl overflow-hidden shadow-md bg-[#F0E9DF]">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+                     onerror="this.src='https://placehold.co/800x600/2C1E16/FAF7F2?text=Our+Coffee+Story'"
+                     alt="Barista pouring a fresh latte"
+                     class="w-full h-72 sm:h-96 object-cover">
+            </div>
+
+            <!-- Right Column: Story Text -->
+            <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#C67C4E]">Slide 02 • Our Story</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#2C1E16]">
+                    Crafted With Love From Bean to Cup
+                </h2>
+                <p class="text-[#5A4336] leading-relaxed">
+                    Founded in 2018, G-SPOT Café started with a simple goal: serve honest, pleasuring coffee in a space that feels like home.
+                </p>
+                <p class="text-[#5A4336] leading-relaxed">
+                    We partner directly with family farms and roast in small batches twice a week so every cup bursts with natural sweetness and rich aroma.
+                </p>
+                <div class="pt-2">
+                    <a href="#slide-4" class="text-sm font-semibold text-[#C67C4E] hover:underline">
+                        See why locals love visiting us →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: MENU HIGHLIGHTS (3-COLUMN CARD GRID) -->
+    <section id="slide-3" class="slide bg-cream-alt">
+        <div class="max-w-6xl mx-auto w-full">
+            <!-- Section Title -->
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#C67C4E]">Slide 03 • Favorites</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1">Menu Highlights</h2>
+                <p class="text-sm text-[#5A4336] mt-2">Our three most-loved daily pours and fresh bakes.</p>
+            </div>
+
+            <!-- 3-Column CSS Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <article class="bg-[#FAF7F2] rounded-3xl p-6 shadow-sm border border-[#E5DDD0] flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/600x400/C67C4E/FFFFFF?text=Caramel+Latte'"
+                             alt="Caramel Velvet Latte"
+                             class="w-full h-44 object-cover rounded-2xl mb-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-bold">Caramel Velvet Latte</h3>
+                            <span class="font-bold text-[#C67C4E]">$4.89</span>
+                        </div>
+                        <p class="text-sm text-[#5A4336] mt-2">
+                            Rich double espresso, silky steamed milk, and house-made burnt caramel drizzle.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="bg-[#FAF7F2] rounded-3xl p-6 shadow-sm border border-[#E5DDD0] flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/600x400/2C1E16/FAF7F2?text=Cold+Brew'"
+                             alt="18-Hour Cold Brew"
+                             class="w-full h-44 object-cover rounded-2xl mb-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-bold">18-Hour Cold Brew</h3>
+                            <span class="font-bold text-[#C67C4E]">$4.15</span>
+                        </div>
+                        <p class="text-sm text-[#5A4336] mt-2">
+                            Slow-steeped Colombian beans served over crystal ice with smooth chocolate notes.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="bg-[#FAF7F2] rounded-3xl p-6 shadow-sm border border-[#E5DDD0] flex flex-col justify-between">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/600x400/C67C4E/FFFFFF?text=Butter+Croissant'"
+                             alt="Warm Butter Croissant"
+                             class="w-full h-44 object-cover rounded-2xl mb-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-bold">Warm Butter Croissant</h3>
+                            <span class="font-bold text-[#C67C4E]">$4.12</span>
+                        </div>
+                        <p class="text-sm text-[#5A4336] mt-2">
+                            Flaky, golden-baked French pastry made fresh in our kitchen every morning.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: WHY VISIT US (3 SIMPLE PERKS) -->
+    <section id="slide-4" class="slide bg-cream">
+        <div class="max-w-5xl mx-auto w-full text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#C67C4E]">Slide 04 • The Experience</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-1 mb-12">Why Visit Us</h2>
+
+            <!-- 3 Simple Perks Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Perk 1 -->
+                <div class="p-8 rounded-3xl bg-[#F0E9DF] space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[#2C1E16] text-[#FAF7F2] flex items-center justify-center mx-auto text-xl">
+                        ☕
+                    </div>
+                    <h3 class="text-xl font-bold">Freshly Roasted</h3>
+                    <p class="text-sm text-[#5A4336] leading-relaxed">
+                        Beans roasted in-house every week for peak aroma and zero bitterness.
+                    </p>
+                </div>
+
+                <!-- Perk 2 -->
+                <div class="p-8 rounded-3xl bg-[#F0E9DF] space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[#C67C4E] text-white flex items-center justify-center mx-auto text-xl">
+                        📶
+                    </div>
+                    <h3 class="text-xl font-bold">Fast Wi-Fi &amp; Outlets</h3>
+                    <p class="text-sm text-[#5A4336] leading-relaxed">
+                        Free high-speed internet and plenty of cozy booths for studying or remote work.
+                    </p>
+                </div>
+
+                <!-- Perk 3 -->
+                <div class="p-8 rounded-3xl bg-[#F0E9DF] space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[#2C1E16] text-[#FAF7F2] flex items-center justify-center mx-auto text-xl">
+                        🌿
+                    </div>
+                    <h3 class="text-xl font-bold">Sunny Garden Patio</h3>
+                    <p class="text-sm text-[#5A4336] leading-relaxed">
+                        Relax outdoors on our peaceful, dog-friendly courtyard seating area.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: LOCATION & HOURS -->
+    <section id="slide-5" class="slide bg-cream-alt">
+        <div class="max-w-4xl mx-auto w-full bg-[#FAF7F2] rounded-3xl p-8 sm:p-12 shadow-sm border border-[#E5DDD0]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Location Info -->
+                <div class="space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#C67C4E]">Slide 05 • Visit Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold">Location &amp; Hours</h2>
+                    <p class="text-sm text-[#5A4336] leading-relaxed">
+                        Stop by for your morning commute or settle in for an afternoon read. Free street parking right out front.
+                    </p>
+                    <div class="pt-2 space-y-1 text-sm">
+                        <p class="font-bold text-[#2C1E16]">Lipay, Villasis, Zone 5</p>
+                        <p class="text-[#5A4336]">G-SPOT Café</p>
+                        <p class="text-[#5A4336]">Near Reotutar's Garden and Resort
+                        </p>
+                        <p class="text-[#C67C4E] font-semibold pt-1">0977 456 8802</p>
+                    </div>
+                </div>
+
+                <!-- Opening Hours Box -->
+                <div class="bg-[#2C1E16] text-[#FAF7F2] rounded-2xl p-6 space-y-4">
+                    <h3 class="text-xl font-bold text-[#C67C4E]">Opening Hours</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between border-b border-[#FAF7F2]/15 pb-2">
+                            <span>Monday – Friday</span>
+                            <span class="font-semibold">6:30 AM – 6:00 PM</span>
+                        </li>
+                        <li class="flex justify-between border-b border-[#FAF7F2]/15 pb-2">
+                            <span>Saturday</span>
+                            <span class="font-semibold">7:00 AM – 7:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sunday</span>
+                            <span class="font-semibold">7:30 AM – 5:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: SIMPLE CONTACT & FOOTER -->
+    <section id="slide-6" class="slide bg-espresso text-center">
+        <div class="max-w-xl mx-auto w-full space-y-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#C67C4E]">Slide 06 • Stay in Touch</span>
+            <h2 class="text-3xl sm:text-5xl font-bold text-[#FAF7F2]">For Inquiries and Suggestions</h2>
+            <p class="text-sm sm:text-base text-[#FAF7F2]/80">
+                Have a question/suggestion about our sevice, beans, catering, or private events? Send us a quick message below.
+            </p>
+
+            <!-- Simple Contact Form -->
+            <form id="contact-form" class="space-y-4 text-left bg-[#FAF7F2]/5 p-6 rounded-3xl border border-[#FAF7F2]/15">
+                <div>
+                    <label for="user-name" class="block text-xs font-semibold uppercase tracking-wider text-[#FAF7F2]/80 mb-1">Your Name</label>
+                    <input id="user-name" type="text" required placeholder="Gerald Mori"
+                           class="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] text-[#2C1E16] text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label for="user-message" class="block text-xs font-semibold uppercase tracking-wider text-[#FAF7F2]/80 mb-1">Message</label>
+                    <textarea id="user-message" rows="3" required placeholder="I'd love to ask about..."
+                              class="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] text-[#2C1E16] text-sm focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="btn-caramel w-full text-center">Send Message</button>
+                <!-- Friendly Confirmation Message (replaces alert) -->
+                <p id="form-feedback" class="hidden text-center text-sm text-[#C67C4E] font-semibold pt-1"></p>
+            </form>
+
+            <!-- Simple Footer Credits -->
+            <footer class="pt-6 text-xs text-[#FAF7F2]/60 space-y-2">
+                <p>&copy; 2026 G-SPOT Café. Built with semantic HTML, CSS &amp; Vanilla JS.</p>
+                <a href="#slide-1" class="inline-block text-[#C67C4E] hover:underline">↑ Back to Top</a>
+            </footer>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // 1. Toggle Mobile Navigation Menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    menuToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+        });
+    });
+
+    // 2. Highlight Active Side Dot as User Scrolls Through the 6 Slides
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Remove 'active' class from all dots
+                dots.forEach(dot => dot.classList.remove('active'));
+                // Add 'active' class to the matching dot
+                const activeDot = document.querySelector(`.dot[href="#${entry.target.id}"]`);
+                if (activeDot) {
+                    activeDot.classList.add('active');
+                }
+            }
+        });
+    }, { threshold: 0.6 }); // Trigger when 60% of a slide is visible
+
+    slides.forEach(slide => observer.observe(slide));
+
+    // 3. Handle Contact Form Submission Without Page Reload
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault(); // Stops page from refreshing
+        const name = document.getElementById('user-name').value.trim();
+        formFeedback.textContent = `Thanks, ${name}! We received your message and will reply soon.`;
+        formFeedback.classList.remove('hidden');
+        contactForm.reset();
+    });
+</script>
+</body>
+</html>
